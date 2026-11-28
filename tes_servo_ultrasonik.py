@@ -11,13 +11,24 @@ Perbaikan Akurasi:
   4. Pengaturan TINGGI DASAR TONG MANUAL yang bisa disesuaikan dengan penggaris.
 ================================================================================
 """
-from machine import Pin, PWM, time_pulse_us
+"from machine import Pin, PWM, time_pulse_us
 import time
+"""
+import network
 
-# ==============================================================================
-# 1. KONFIGURASI PARAMETER (SESUAIKAN DENGAN TONG ANDA)
-# ==============================================================================
-# Servo MG995
+SSID = "NAMA_WIFI"
+PASSWORD = "PASSWORD_WIFI"
+
+wifi = network.WLAN(network.STA_IF)
+wifi.active(True)
+wifi.connect(SSID, PASSWORD)
+
+while not wifi.isconnected():
+    time.sleep(1)
+
+print("WiFi Terhubung!")
+print("IP Address:", wifi.ifconfig()[0])"""
+
 SERVO_PIN = 18
 DUTY_TUTUP = 3276  # 0 Derajat (Tutup Rapat - 1000 us)
 DUTY_BUKA  = 6553  # 180 Derajat (Buka Maksimal - 2000 us)
@@ -32,14 +43,11 @@ JARAK_BUKA_TANGAN_CM = 20.0  # Buka jika tangan <= 20 cm
 TRIG_VOLUME_PIN = 23
 ECHO_VOLUME_PIN = 14
 
-# --- PENTING: UKUR DENGAN PENGGARIS DARI SENSOR KE DASAR TONG KOSONG ---
-# Jika Auto-Tare tidak pas, ubah angka di bawah ini sesuai tinggi tong Anda (cm):
 TINGGI_DASAR_TONG_DEFAULT = 30.0  
 BATAS_PENUH_CM            = 10.0  # Jika tinggi sampah >= 10.0 cm -> 🔴 PENUH
 
 jarak_dasar_tong = TINGGI_DASAR_TONG_DEFAULT
 
-# Load Cell HX711 (Timbangan)
 HX_DT_PIN  = 4
 HX_SCK_PIN = 5
 FAKTOR_KALIBRASI = 423.5
